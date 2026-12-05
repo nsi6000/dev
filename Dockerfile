@@ -1,8 +1,9 @@
-FROM debian:latest
+FROM debian:bookworm-slim
 
 WORKDIR /home
 EXPOSE 4040 8080 8081 8082 8083 8084
 
+# hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates \
@@ -27,7 +28,8 @@ RUN apt-get update \
         indent \
         openjdk-17-jdk \
         clang-format \
-        maven
+        maven \
+        && rm -rf /var/lib/apt/lists/*
 
 # Neovim
 RUN curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz \
