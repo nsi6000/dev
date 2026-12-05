@@ -6,6 +6,9 @@ export VISUAL=nvim
 # Colored prompt: user@host:current_dir$
 PS1='> '
 
+# Add neovim to path
+export PATH="$PATH:/opt/nvim/bin"
+
 # Enable color support for ls and grep
 if [ -x /usr/bin/dircolors ]; then
     eval "$(dircolors -b)"
