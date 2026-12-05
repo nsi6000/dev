@@ -12,8 +12,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+    - name: Set global image tag
+      run: echo "TAG=$(date +%s)" >> "$GITHUB_ENV"
     - uses: actions/checkout@v4
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag $IMAGE_NAME:$(date +%s)
+      run: docker build . --file Dockerfile --tag $IMAGE_NAME:$TAG
     - name: Push the Docker image
-      run: docker push ghcr.io/$IMAGE_NAME:$(date +%s)
+      run: docker push ghcr.io/$IMAGE_NAME:$TAG
