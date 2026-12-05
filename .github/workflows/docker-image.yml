@@ -7,7 +7,6 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  TAG: $(date +%s)
 
 jobs:
   build:
@@ -15,6 +14,6 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag $IMAGE_NAME:$TAG
+      run: docker build . --file Dockerfile --tag $IMAGE_NAME:$(date +%s)
     - name: Push the Docker image
-      run: docker push ghcr.io/$IMAGE_NAME:$TAG
+      run: docker push ghcr.io/$IMAGE_NAME:$(date +%s)
