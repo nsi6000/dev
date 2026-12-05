@@ -19,6 +19,16 @@ vim.opt.scrolloff = 8           -- Keep lines above/below cursor when scrolling
 vim.opt.updatetime = 250        -- Faster swap/cursor hold events
 vim.opt.clipboard = "unnamedplus" -- Use system clipboard when available
 
+-- rose-pine
+vim.pack.add({
+	{
+		src = "https://github.com/rose-pine/neovim",
+		name = "rose-pine",
+	},
+})
+require("rose-pine").setup()
+vim.cmd("colorscheme rose-pine")
+
 -- Clear search highlight with Esc
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
