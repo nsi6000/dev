@@ -50,9 +50,9 @@ RUN for tool in ruff mkdocs pytest ty; do \
     done
 
 # mkdocs
-RUN uv tool install mkdocs
-RUN mkdocs new notes
-RUN mkdocs serve -f notes/mkdocs.yml --dev-addr '127.0.0.1:8080' &
+RUN uv tool install mkdocs \
+   && mkdocs new notes \
+   && mkdocs serve -f notes/mkdocs.yml --dev-addr '127.0.0.1:8080' &
 
 ENTRYPOINT ["/bin/bash", "-c"]
 CMD ["echo 'RIP PEANUT' && exec /bin/bash -i"]
