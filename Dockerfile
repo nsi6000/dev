@@ -15,13 +15,16 @@ RUN apt-get update \
         gnupg \
         jq \
         libxml2-utils \
-        gcc \ #compile linux kernel.
-        libc-dev \ #required to compile with GCC.
-        binutils \ #compile linux kernel.
-        make \ #compile linux kernel.
-        gdb \ 
-        cppcheck \ #cppcheck <file>|<path>
-        indent \ #indent -kr|-linux <file>
+# Compile the linux kernel.
+        gcc \
+        libc-dev \
+        binutils \
+        make \
+        gdb \
+#cppcheck <file>|<path>
+        cppcheck \
+#indent -kr|-linux <file>
+        indent \
         openjdk-17-jdk \
         clang-format \
         maven
