@@ -39,5 +39,7 @@ RUN curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-li
     && rm -f /tmp/nvim.tar.gz
 
 #COPY init.lua /root/.config/nvim/init.lua
-CMD ["echo", "RIP PEANUT"]
+ENTRYPOINT ["/bin/bash", "-c"]
+CMD ["echo 'RIP PEANUT' && exec /bin/bash -i"]
+
 
