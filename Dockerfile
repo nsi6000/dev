@@ -41,5 +41,11 @@ RUN curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-li
 COPY .bashrc /root/.bashrc
 COPY init.lua /root/.config/nvim/init.lua
 
+# uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+RUN for tool in ruff mkdocs pytest ty; do \
+        uv tool install "$tool" || exit 1; \
+    done
+
 ENTRYPOINT ["/bin/bash", "-c"]
 CMD ["echo 'RIP PEANUT' && exec /bin/bash -i"]
