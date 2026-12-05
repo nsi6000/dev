@@ -44,8 +44,12 @@ COPY init.lua /root/.config/nvim/init.lua
 # uv
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 RUN for tool in ruff mkdocs pytest ty; do \
-        uv tool install "$tool" || exit 1; \
+        uv tool install "$tool"; \
     done
 
+# mkdocs
+RUN uv tool install mkdocs
+RUN mkdocs new notes
+
 ENTRYPOINT ["/bin/bash", "-c"]
-CMD ["echo 'RIP PEANUT' && exec /bin/bash -i"]
+CMD ["echo 'RIP PEANUT' && mkdocs serve --dev-addr '127.0.0.1:8080' && exec /bin/bash -i"]
