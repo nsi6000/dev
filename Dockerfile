@@ -48,10 +48,8 @@ RUN curl -LsSf https://astral.sh/uv/install.sh -o /tmp/uv-install.sh \
     && rm -f /tmp/uv-install.sh
 RUN for tool in ruff mkdocs pytest ty; do \
         uv tool install "$tool"; \
-    done
-
-# mkdocs
-RUN mkdocs serve -f notes/mkdocs.yml --dev-addr '0.0.0.0:8080' &
+    done \
+    && mkdocs serve -f notes/mkdocs.yml --dev-addr '0.0.0.0:8080' &
 
 ENTRYPOINT ["/bin/bash", "-c"]
 CMD ["echo 'RIP PEANUT' && exec /bin/bash -i"]
