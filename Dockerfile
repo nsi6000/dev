@@ -2,6 +2,7 @@ FROM debian:bookworm-slim
 
 WORKDIR /home
 EXPOSE 4040 8080 8081 8082 8083 8084
+ENV PATH="${PATH}:/root/.local/bin"
 
 # hadolint ignore=DL3008
 RUN apt-get update \
