@@ -35,3 +35,6 @@ vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highl
 -- Quick save and quit
 vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
 vim.keymap.set("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit window" })
+vim.keymap.set("n", "<C-t>", "<cmd>tabe<CR>", { desc = "New tab" })
+vim.keymap.set("n", "<C-n>", "<cmd>tabn<CR>", { desc = "Next tab" })
+vim.keymap.set("n", "<C-w>", "<cmd>tabc<CR>", { desc = "Close tab" })
